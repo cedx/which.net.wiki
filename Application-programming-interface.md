@@ -50,11 +50,11 @@ foreach (var path in Which("foo").Stream) Console.WriteLine($"- {path}");
 The behavior of the `Finder.Which(string command, IEnumerable<string>? paths = null, IEnumerable<string>? extensions = null)` method can be customized using the following parameters.
 
 ### IEnumerable&lt;string&gt; **extensions**
-An array of strings specifying the list of executable file extensions.
+An enumerable of strings specifying the list of executable file extensions.
 On Windows, defaults to the list of extensions provided by the `PATHEXT` environment variable.
 
 ```cs
-Which("foobar", {extensions: [".foo", ".exe", ".cmd"]});
+Which("foobar", extensions: [".foo", ".exe", ".cmd"]);
 ```
 
 > [!NOTE]
@@ -62,9 +62,9 @@ Which("foobar", {extensions: [".foo", ".exe", ".cmd"]});
 > where the executability of a file is determined from its extension.
 
 ### IEnumerable&lt;string&gt; **paths**
-An array of strings specifying the system paths from which the given command will be searched.
+An enumerable of strings specifying the system paths from which the given command will be searched.
 Defaults to the list of directories provided by the `PATH` environment variable.
 
 ```cs
-Which("foobar", {paths: ["/usr/local/bin", "/usr/bin"]});
+Which("foobar", paths: ["/usr/local/bin", "/usr/bin"]);
 ```
