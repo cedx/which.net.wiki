@@ -11,8 +11,8 @@ The `ResultSet.All` property returns an array of the absolute paths of all insta
 If the executable could not be located, it returns an empty array.
 
 ```cs
-using static Belin.Which.Finder;
 using System;
+using static Belin.Which.Finder;
 
 var paths = Which("foobar").All;
 if (paths.Length == 0) Console.Error.WriteLine("The 'foobar' command cannot be found.");
@@ -27,8 +27,8 @@ The `ResultSet.First` property returns the absolute path of the first instance o
 If the executable could not be located, it returns a `null` reference.
 
 ```cs
-using static Belin.Which.Finder;
 using System;
+using static Belin.Which.Finder;
 
 var path = Which("foobar").First;
 if (path is null) Console.Error.WriteLine("The 'foobar' command cannot be found.");
@@ -39,8 +39,8 @@ else Console.WriteLine($"The 'foobar' command is located at: {path}");
 The `ResultSet.Stream` property returns an enumerable that yields the absolute path for each executable found in the system path.
 
 ```cs
-using static Belin.Which.Finder;
 using System;
+using static Belin.Which.Finder;
 
 Console.WriteLine("The 'foobar' command is available at these locations:");
 foreach (var path in Which("foo").Stream) Console.WriteLine($"- {path}");
