@@ -36,7 +36,7 @@ else Console.WriteLine($"The 'foobar' command is located at: {path}");
 ```
 
 ### IEnumerable&lt;string&gt; **Stream**
-The `ResultSet.Stream` property returns an enumerable that yields the absolute path of the instances of an executable found in the system path.
+The `ResultSet.Stream` property returns an enumerable that yields the absolute path for each executable found in the system path.
 
 ```cs
 using static Belin.Which.Finder;
@@ -47,9 +47,9 @@ foreach (var path in Which("foo").Stream) Console.WriteLine($"- {path}");
 ```
 
 ## Options
-The behavior of the `which(command: string, options?: FinderOptions)` function can be customized using the following options.
+The behavior of the `Finder.Which(string command, IEnumerable<string>? paths = null, IEnumerable<string>? extensions = null)` method can be customized using the following parameters.
 
-### **extensions**: Array&lt;string&gt;
+### IEnumerable&lt;string&gt; **extensions**
 An array of strings specifying the list of executable file extensions.
 On Windows, defaults to the list of extensions provided by the `PATHEXT` environment variable.
 
@@ -61,7 +61,7 @@ Which("foobar", {extensions: [".foo", ".exe", ".cmd"]});
 > The `extensions` option is only meaningful on the Windows platform,
 > where the executability of a file is determined from its extension.
 
-### **paths**: Array&lt;string&gt;
+### IEnumerable&lt;string&gt; **paths**
 An array of strings specifying the system paths from which the given command will be searched.
 Defaults to the list of directories provided by the `PATH` environment variable.
 
