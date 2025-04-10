@@ -6,16 +6,15 @@ This method takes the name of the command to locate, and returns a `ResultSet` w
 - `First` : get the first instance of the searched command.
 - `Stream` : get a stream of instances of the searched command.
 
-### string[] **All**
-The `ResultSet.All` property returns an array of the absolute paths of all instances of an executable found in the system path.
-If the executable could not be located, it returns an empty array.
+### IEnumerable&lt;string&gt; **All**
+The `ResultSet.All` property returns an enumerable of the absolute paths of all instances of an executable found in the system path.
 
 ```cs
 using System;
 using static Belin.Which.Finder;
 
 var paths = Which("foobar").All;
-if (paths.Length == 0) Console.Error.WriteLine("The 'foobar' command cannot be found.");
+if (!paths.Any()) Console.Error.WriteLine("The 'foobar' command cannot be found.");
 else {
   Console.WriteLine("The 'foobar' command is available at these locations:");
   foreach (var path in paths) Console.WriteLine($"- {path}");
