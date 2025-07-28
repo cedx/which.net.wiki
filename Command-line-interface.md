@@ -1,10 +1,10 @@
 Download and run the latest installer of **Which for .NET** from the GitHub releases:  
 [https://github.com/cedx/which.net/releases/latest](https://github.com/cedx/which.net/releases/latest)
 
-Then use it to find the instances of an executable command:
+Then, in a terminal, invoke the `Belin.Which` executable to find the instances of an executable command:
 
 ```shell
-$ dotnet Belin.Which.dll --help
+$ Belin.Which --help
 
 Description:
   Find the instances of an executable in the system path.
@@ -16,19 +16,19 @@ Arguments:
   <command>  The name of the executable to find.
 
 Options:
+  -?, -h, --help  Show help and usage information
+  --version       Show version information
   -a, --all       List all executable instances found (instead of just the first one).
   -s, --silent    Silence the output, just return the exit code (0 if any executable is found, otherwise 404).
-  --version       Show version information
-  -?, -h, --help  Show help and usage information
 ```
 
 For example:
 
 ```shell
-dotnet Belin.Which.dll dotnet
+Belin.Which dotnet
 # /usr/bin/dotnet
 
-dotnet Belin.Which.dll --all dotnet
+Belin.Which --all dotnet
 # /usr/bin/dotnet
 # /usr/local/bin/dotnet
 ```
