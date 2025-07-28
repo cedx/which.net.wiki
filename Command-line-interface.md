@@ -1,7 +1,7 @@
 Download and run the latest installer of **Which for .NET** from the GitHub releases:  
 [https://github.com/cedx/which.net/releases/latest](https://github.com/cedx/which.net/releases/latest)
 
-Then, in a terminal, invoke the `Belin.Which` executable to find the instances of an executable command:
+Then, in a terminal, invoke the `Belin.Which` program to find the instances of an executable command:
 
 ```shell
 $ Belin.Which --help
