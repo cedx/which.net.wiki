@@ -1,5 +1,5 @@
-Download the latest `.dll` file of **Which for .NET** from the GitHub releases:  
-[https://github.com/cedx/which.cs/releases/latest](https://github.com/cedx/which.cs/releases/latest)
+Download and run the latest installer of **Which for .NET** from the GitHub releases:  
+[https://github.com/cedx/which.net/releases/latest](https://github.com/cedx/which.net/releases/latest)
 
 Then use it to find the instances of an executable command:
 
