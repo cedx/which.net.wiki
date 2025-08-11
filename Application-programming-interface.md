@@ -1,10 +1,22 @@
-This package provides the `Finder.Which(string command)` method, allowing to locate a command in the system path.
+This package provides the `Finder.Which(string command)` method, allowing to locate a command in the system path.  
+This method takes the name of the command to locate, and returns a `ResultSet` instance.
 
-This method takes the name of the command to locate, and returns a `ResultSet` with the three following properties:
+The `ResultSet` class implements the `IEnumerable<string>` interface.  
+It is therefore possible to iterate over the results using a `foreach` loop:
+
+```cs
+using System;
+using static Belin.Which.Finder;
+
+// Finds all instances of an executable and returns them one at a time.
+Console.WriteLine("The 'foobar' command is available at these locations:");
+foreach (var path in Which("foo")) Console.WriteLine($"- {path}");
+```
+
+The `ResultSet` class also provides two convenient properties:
 
 - `All` : get all instances of the searched command.
 - `First` : get the first instance of the searched command.
-- `Stream` : get a stream of instances of the searched command.
 
 ### string[] **All**
 The `ResultSet.All` property returns an array of the absolute paths of all instances of an executable found in the system path.
@@ -33,17 +45,6 @@ using static Belin.Which.Finder;
 var path = Which("foobar").First;
 if (path is null) Console.Error.WriteLine("The 'foobar' command cannot be found.");
 else Console.WriteLine($"The 'foobar' command is located at: {path}");
-```
-
-### IEnumerable&lt;string&gt; **Stream**
-The `ResultSet.Stream` property returns an enumerable that yields the absolute path for each executable found in the system path.
-
-```cs
-using System;
-using static Belin.Which.Finder;
-
-Console.WriteLine("The 'foobar' command is available at these locations:");
-foreach (var path in Which("foo").Stream) Console.WriteLine($"- {path}");
 ```
 
 ## Options
