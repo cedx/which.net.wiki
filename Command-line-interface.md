@@ -19,7 +19,7 @@ Options:
   -?, -h, --help  Show help and usage information
   --version       Show version information
   -a, --all       List all executable instances found (instead of just the first one).
-  -s, --silent    Silence the output, just return the exit code (0 if any executable is found, otherwise 404).
+  -q, --quiet     Silence the output, just return the exit code (0 if any executable is found, otherwise 404).
 ```
 
 For example:
