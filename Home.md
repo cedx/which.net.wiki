@@ -5,7 +5,6 @@ in [C#](https://learn.microsoft.com/en-us/dotnet/csharp).
 Install the latest version of **Which for .NET** with [NuGet](https://www.nuget.org) package manager:
 
 ```shell
-# At the root of your project folder...
 dotnet add package Belin.Which
 ```
 
