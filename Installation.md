@@ -6,7 +6,6 @@ You can verify if you're already good to go with the following command:
 
 ```shell
 dotnet --version
-# 9.0.102
 ```
 
 ## Installing with NuGet package manager
@@ -15,7 +14,6 @@ dotnet --version
 From a command prompt, run:
 
 ```shell
-# At the root of your project folder...
 dotnet add package Belin.Which
 ```
 
