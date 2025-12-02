@@ -31,7 +31,7 @@ The `ResultSet` class also provides two convenient properties:
 - `All` : get all instances of the searched command.
 - `First` : get the first instance of the searched command.
 
-#### string[] **All**
+### string[] **All**
 The `ResultSet.All` property returns an array of the absolute paths of all instances of an executable found in the system path.
 If the executable could not be located, it returns an empty array.
 
@@ -47,7 +47,7 @@ else {
 }
 ```
 
-#### string? **First**
+### string? **First**
 The `ResultSet.First` property returns the absolute path of the first instance of an executable found in the system path.
 If the executable could not be located, it returns a `null` reference.
 
@@ -60,10 +60,10 @@ if (path is null) Console.Error.WriteLine("The 'foobar' command cannot be found.
 else Console.WriteLine($"The 'foobar' command is located at: {path}");
 ```
 
-### Options
+## Options
 The behavior of the `Finder.Which(string command, IEnumerable<string>? paths = null, IEnumerable<string>? extensions = null)` method can be customized using the following parameters.
 
-#### IEnumerable&lt;string&gt; **extensions**
+### IEnumerable&lt;string&gt; **extensions**
 An enumerable of strings specifying the list of executable file extensions.
 On Windows, defaults to the list of extensions provided by the `PATHEXT` environment variable.
 
